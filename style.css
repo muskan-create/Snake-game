@@ -1,0 +1,142 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+html,body{
+    height:100%;
+    width:100%;
+}
+:root{
+    /* Background Color */
+    --bg-color:rgb(30, 29, 29);
+    /* Text Color */
+    --text-color:rgba(233, 232, 232, 0.901);
+    /* space */
+    --space--xs:4px;
+    --space--sm:8px;
+    --space--md:16px;
+    --space--lg:24px;
+    --space--xl:32px;
+    --space--2xl:40px;
+    --space--3xl:48px;
+    /* border color */
+    --border-color:#bbbbba33;
+    /* Border Radius */
+    --border-radius--sm:4px;
+    --border-radius--md:8px;
+    --border-radius--lg:12px;
+    --border-radius--xl:16px;
+    --border-radius--2xl:20px;
+    --border-radius--3xl:24px;
+    --border-radius--4xl:28px;
+}
+html{
+    background-color:var(--bg-color);
+    color:var(--text-color);
+}
+main,section{
+    width: 100%;
+    height: 100%;
+
+}
+section{
+    padding: var(--space--2xl);
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(39, 39, 40, 0.808);
+    height: 100%;
+    /* align-items: stretch; */
+    gap: var(--space--md);
+
+}
+section .infos{
+    width: 100%;
+   display: flex;
+   justify-content: space-around;
+   }
+.info{
+    padding: var(--space--sm) var(--space--md);
+    border: 1px solid var(--text-color);
+    border-radius: var(--border-radius--md);
+}
+.board{
+    border: 1px solid var(--border-color);
+    /*display: flex;/* put in parllel */
+    flex-grow: 1; /*#try to fix in one line by decresing its width[Extra space ho toh width badhana](space contoll)*/ 
+    /*flex-wrap: wrap;/* It's break after the block complete*/
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(30px,1fr));
+    grid-template-rows: repeat(auto-fill,minmax(30px,1fr)); /* 1fr means the space left after that so it evenly distrubte in block so that its not looks unusall*/
+
+}
+.block{
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--border-color);
+    /* flex-shrink: 0;/*its not decrese its width(bredth)  */
+    border-radius: 30%;
+   
+}
+.fill{
+    background-color: rgb(144, 156, 159);
+}
+.food{
+    background-color: rgb(199, 160, 167);
+}
+.modal{
+    width: 100vw;
+    height: 100vh;
+    top: 0%;
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter:blur(4px);
+    
+
+
+}
+.modal .start-game,
+.modal .Game-over{
+    display: flex;
+    flex-direction: column;
+    gap: var(--space--md);
+    color: black;
+    border: 1px solid rgba(0, 0, 0, 0);
+    padding: var(--border-radius--3xl) var(--border-radius--3xl);
+    background-color: rgba(132, 128, 149, 0);
+    border-radius: var(--border-radius--md);
+    /* align-items: center; */
+    
+
+    
+
+}
+.modal .Game-over{
+    display: none;
+    transform: scale(1.1);
+}
+
+.btn{
+    padding: var(--space--xs);
+    border: none; 
+    /* border-radius: 5%; */
+    border-radius: 25vh;
+    background-color: rgba(103, 103, 104, 0.316);
+    cursor: pointer;
+     transition:  all 0.3ms ease;
+
+}
+.btn:active{
+    box-shadow: 2px 3px;
+    
+    transform: scale(0.9);
+}
+/* .btn:hover{
+    /* box-shadow: 1px 1px; 
+    transform: scale(0.9);
+
+*/
